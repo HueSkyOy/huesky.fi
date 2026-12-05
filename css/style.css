@@ -43,7 +43,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; background: var(--night); } /* lyhyillä sivuilla footerin väri jatkuu ikkunan alareunaan */
 section[id] { scroll-margin-top: 72px; }
 
 body {
