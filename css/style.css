@@ -379,6 +379,7 @@ form input:focus, form select:focus, form textarea:focus {
 }
 form select option { color: var(--ink); }
 form textarea { min-height: 130px; resize: vertical; }
+form ::placeholder { color: rgba(255,255,255,.55); opacity: 1; }
 .hp { display: none; }
 
 /* ---------- Footer ---------- */

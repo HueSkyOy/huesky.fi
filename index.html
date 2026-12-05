@@ -27,7 +27,7 @@
 <link rel="preload" as="image" href="/img/hero-bg.webp" media="(min-width: 821px)" fetchpriority="high">
 <link rel="preload" as="image" href="/img/hero-bg-mobile.webp" media="(max-width: 820px)" fetchpriority="high">
 <link rel="stylesheet" href="/css/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "HueSky Oy", "url": "https://huesky.fi", "email": "ville.launiala@huesky.fi", "telephone": "+358405070061", "founder": {"@type": "Person", "name": "Ville Launiala"}, "address": {"@type": "PostalAddress", "addressLocality": "Helsinki", "addressCountry": "FI"}, "areaServed": "Etelä-Suomi", "description": "Videotuotanto, valokuvaus, dronekuvaus, striimaus, verkkosivut ja graafinen suunnittelu pk-yrityksille.", "image": "https://huesky.fi/og-image.png", "logo": "https://huesky.fi/apple-touch-icon.png", "priceRange": "€€"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://huesky.fi/#yritys", "name": "HueSky Oy", "url": "https://huesky.fi", "email": "ville.launiala@huesky.fi", "telephone": "+358405070061", "founder": {"@type": "Person", "name": "Ville Launiala"}, "address": {"@type": "PostalAddress", "addressLocality": "Helsinki", "addressCountry": "FI"}, "areaServed": [{"@type": "City", "name": "Helsinki"}, {"@type": "City", "name": "Espoo"}, {"@type": "City", "name": "Vantaa"}, {"@type": "AdministrativeArea", "name": "Uusimaa"}, {"@type": "AdministrativeArea", "name": "Etelä-Suomi"}], "description": "Videotuotanto, valokuvaus, dronekuvaus, striimaus, verkkosivut ja graafinen suunnittelu pk-yrityksille.", "image": "https://huesky.fi/og-image.png", "logo": "https://huesky.fi/apple-touch-icon.png", "priceRange": "€€", "legalName": "HueSky Oy", "taxID": "3516127-7", "vatID": "FI35161277", "foundingDate": "2025-02", "knowsLanguage": ["fi", "en"]}</script>
 </head>
 <body>
 <header class="site-header">
@@ -412,7 +412,10 @@
           <option>Jatkuva yhteistyö</option>
           <option>Muu / en ole varma</option>
         </select></div>
+        <div class="field"><label for="puhelin">Puhelin (valinnainen)</label><input id="puhelin" name="puhelin" type="tel" autocomplete="tel"></div>
+        <div class="field"><label for="ajankohta">Ajankohta ja paikka (valinnainen)</label><input id="ajankohta" name="ajankohta" type="text" placeholder="esim. 12.3.2027, Helsinki"></div>
         <div class="field"><label for="viesti">Viesti</label><textarea id="viesti" name="viesti" required></textarea></div>
+        <div class="field"><label for="lahde">Mistä kuulit HueSkysta? (valinnainen)</label><input id="lahde" name="lahde" type="text"></div>
         <button class="btn btn-primary" type="submit">Lähetä viesti →</button>
       </form>
     </div>
