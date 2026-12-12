@@ -6,6 +6,7 @@ Staattinen sivusto: HTML + CSS, ei build-vaihetta, ei riippuvuuksia.
 
 - `index.html` – etusivu (FI), sisältää yhteydenottolomakkeen (Netlify Forms)
 - `palvelut/<palvelu>/index.html` – palvelusivut (FI)
+- `tietoa/index.html` – Tietoa-sivu (FI): tekijä, tausta vuosineen ja kalusto; englanniksi `en/about/index.html`
 - `en/` – englanninkieliset sivut samalla rakenteella
 - `css/style.css` – kaikki tyylit yhdessä tiedostossa
 - `sitemap.xml`, `robots.txt`, `netlify.toml`
@@ -83,3 +84,13 @@ Sama hinta näkyy usealla sivulla. Kun hinta muuttuu, päivitä kaikki nämä ko
 
 Pakettikortin Pyydä tarjous -nappi vie lomakkeelle osoitteella `/?palvelu=…&paketti=…#yhteys`.
 Etusivun lopun skripti valitsee palvelun ja kirjoittaa paketin nimen viestikenttään.
+
+## Tietoa-sivu (lisätty 12.12.2026)
+
+Tausta-osio siirrettiin etusivulta omalle sivulleen (`/tietoa/`, `/en/about/`), ja valikon Tietoa vie sinne.
+Etusivun `#tietoa` / `#about` on lyhyt nosto, jossa on linkki koko tarinaan.
+
+- Sama Tietoa-lohko (teksti, kuva, laatikko) on etusivulla ja Tietoa-sivulla: päivitä molemmat sekä FI että EN.
+- Aikajanan vuodet ovat kortin `when`-rivillä (1998–2008 Satama Interactive, 2008–2023 Trainers' House, 2016–2017 Zeeland, 2025– HueSky).
+- Korostukset (`.highlight`) käyttävät väriä `--sun-text`, koska `--sun` ei täytä kontrastivaatimusta valkoisella pohjalla.
+- Sivulla on rakenteinen data `ProfilePage` + `Person`; etusivun `founder` viittaa Tietoa-sivuun.
