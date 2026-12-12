@@ -70,3 +70,16 @@ kansiosta `fonts/` (woff2, latin-merkistö, SIL Open Font License – lisenssit
 samassa kansiossa). Googlen fonttipalvelua ei käytetä: se hidasti mobiilin
 ensimmäistä näkymää noin 0,7 s ja välitti kävijöiden IP-osoitteet Googlelle.
 Uudelle painolle lisätään `@font-face` tiedoston `css/style.css` alkuun.
+
+## Hinnat (päivitetty 12.12.2026)
+
+Sama hinta näkyy usealla sivulla. Kun hinta muuttuu, päivitä kaikki nämä kohdat sekä FI- että EN-sivuilla:
+
+- etusivun hinnasto (`#hinnat` / `#pricing`) ja palvelukorttien alkaen-hinta
+- palvelusivun pakettikortti: hinta (`pkg-price`), verollinen hinta (`pkg-vat`, alv 25,5 %) ja yläosan hintahaarukka (`price-note`)
+- palvelusivun `<title>`, `description`, `og:`-kentät ja JSON-LD, jos niissä on alkaen-hinta
+- etusivun UKK ("Paketit alkavat …") ja jatkuvien palvelujen kortit
+- verkkosivut-sivun tee-se-itse-vertailu (Yksi sivu -paketin hinta)
+
+Pakettikortin Pyydä tarjous -nappi vie lomakkeelle osoitteella `/?palvelu=…&paketti=…#yhteys`.
+Etusivun lopun skripti valitsee palvelun ja kirjoittaa paketin nimen viestikenttään.

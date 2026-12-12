@@ -717,3 +717,46 @@ html.lb-open, html.lb-open body { overflow: hidden; }
     background: rgba(240,247,255,.06);
   }
 }
+
+/* ---------- Hinnasto (etusivu) ---------- */
+.price-list {
+  margin-top: 36px; border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; background: var(--paper);
+}
+.price-list + .price-list { margin-top: 22px; }
+.price-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 15.5px; }
+.price-table th, .price-table td { padding: 14px 18px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+.price-table thead th {
+  border-top: 0; background: var(--dusk); color: var(--pale);
+  font-family: "Outfit", sans-serif; font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+}
+.price-table tbody th { width: 25%; font-family: "Outfit", sans-serif; font-size: 17px; font-weight: 700; }
+.price-table tbody th a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--sky); text-underline-offset: 4px; }
+.price-table tbody th a:hover { color: var(--primary-text); }
+.price-table .pk { display: block; font-size: 14px; color: var(--ink-soft); }
+.price-table .eur {
+  display: block; font-family: "Outfit", sans-serif; font-weight: 800; font-size: 19px;
+  color: var(--deep); font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .price-table thead { display: none; }
+  .price-table, .price-table tbody, .price-table tr, .price-table th, .price-table td { display: block; width: auto; }
+  .price-table tbody th { width: auto; padding: 16px 18px 4px; }
+  .price-table tbody tr:first-child th { border-top: 0; }
+  .price-table td { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 5px 18px; border-top: 0; }
+  .price-table td:last-child { padding-bottom: 16px; }
+  .price-table .pk { font-size: 15px; }
+  .price-table .eur { font-size: 17px; }
+}
+
+/* ---------- Pakettikortit: verollinen hinta ja tarjousnappi ---------- */
+.pkg-vat { display: block; margin: -4px 0 10px; font-size: 13px; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.compare-card .pkg-btn { display: block; margin-top: 18px; padding: 10px 14px; font-size: 15px; text-align: center; }
+.compare-card .pkg-btn.btn-ghost-dark { border-color: var(--primary); color: var(--primary-text); }
+.compare-card .pkg-btn.btn-ghost-dark:hover { background: var(--pale); }
+
+/* ---------- Palvelusivun yläosa: hintahaarukka ja hyppy paketteihin ---------- */
+.hero.hero-sub .price-note { margin: -14px 0 0; }
+.hero .price-note a { color: #fff; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.page-body h2[id], .page-body h3[id] { scroll-margin-top: 88px; }
+.faq details p a { text-decoration: underline; text-underline-offset: 3px; }
