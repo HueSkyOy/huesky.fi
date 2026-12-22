@@ -18,3 +18,33 @@
   for = "/fonts/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# README.md on repon juuressa, joten se kuuluu julkaistaviin tiedostoihin.
+# Nämä säännöt palauttavat sen osoitteesta virhesivun (404).
+# force = true tarvitaan, koska tiedosto on olemassa.
+# Netlify vertaa säännön polkua kirjainkoko huomioiden, mutta avaa tiedoston
+# myös muilla kirjoitusasuilla. Siksi yleisimmät kirjoitusasut on lueteltu
+# erikseen. Muut kirjoitusasut (esimerkiksi /ReadMe.md) eivät ole säännöissä.
+[[redirects]]
+  from = "/README.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/readme.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/Readme.md"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/README.MD"
+  to = "/404.html"
+  status = 404
+  force = true
