@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#0A0E27">
+<script>try{var t=localStorage.getItem('hs-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <title>404 – Sivua ei löytynyt | HueSky Oy</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -10,12 +13,17 @@
 <link rel="preload" href="/fonts/outfit-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/style.css">
+<script src="/js/yotila.js" defer></script>
 </head>
 <body>
 <header class="site-header">
   <div class="container">
     <a class="logo" href="/">Hue<span>Sky</span></a>
     <nav class="main-nav" style="display:flex">
+      <button class="theme-toggle" type="button" aria-pressed="false" hidden>
+        <span class="ico" aria-hidden="true"><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M5.4 18.6l1.5-1.5M17.1 6.9l1.5-1.5"/></svg><svg class="moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 1 1 9.5 4.5a7.6 7.6 0 0 0 10 10z"/></svg></span>
+        <span class="theme-label">Yötila</span>
+      </button>
       <a class="lang-switch" href="/en/">EN</a>
       <a class="btn btn-primary" href="/#yhteys">Ota yhteyttä</a>
     </nav>

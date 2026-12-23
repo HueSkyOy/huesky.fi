@@ -774,3 +774,240 @@ html.lb-open, html.lb-open body { overflow: hidden; }
 .about-text a { text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
 .fact-box .box-cta { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 22px; }
 .fact-box .box-phone { color: #fff; font-weight: 600; }
+
+/* ============================================================
+   Yötila (lisätty 23.12.2026)
+   Sivulla on oma yö samasta Taivaan sävyt -paletista kuin vaalea ilme:
+   Yötaivas #0A0E27 · Hämärä #0D1F5C · Taivaansininen #5BB8F5 · Pilvi #A8DCF7 · Aurinkolasku #F4A340
+   Toiminta: js/yotila.js. Kuvaus ja uuden sivun muistilista: README.md, kohta Yötila.
+   ============================================================ */
+
+/* Selain, joka ei tunne light-dark()-funktiota (esim. Safari ennen 17.5), ohittaa
+   @supports-lohkon ja näyttää sivun kuten ennenkin: vaaleana. Ensimmäinen
+   color-scheme-rivi on niille selaimille, jotka eivät tunne only-sanaa. */
+:root { color-scheme: light; color-scheme: only light; --is-dark: 0; --stars-page: 1; --glow-in: 46%; --glow-out: 50%; --glow-hover: 70%; }
+
+@supports (color: light-dark(#000, #fff)) {
+
+  /* ---------- Tila ----------
+     Laitteen asetus ratkaisee. Kävijän oma valinta (data-theme) menee sen edelle.
+     "light dark" kertoo selaimelle, että sivulla on oma tumma ilme: Safarin
+     Adaptive Dark Mode ja Chromen Auto Dark Theme jättävät sivun rauhaan.
+     "only light" pitää kävijän valitseman päivätilan vaaleana myös niissä. */
+  :root { color-scheme: light dark; }
+  :root[data-theme="light"] { color-scheme: only light; }
+  :root[data-theme="dark"]  { color-scheme: dark; }
+
+  /* Lippu niille ominaisuuksille, joita light-dark() ei kata (läpinäkyvyys, siirrot). */
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --is-dark: 1; } }
+  :root[data-theme="dark"] { --is-dark: 1; }
+
+  /* Tuloste on aina vaalea, vaikka kävijä olisi valinnut yötilan. Kahdennettu
+     :root nostaa säännön yllä olevien valitsimien tasalle, jolloin myöhempi voittaa. */
+  @media print { :root:root { color-scheme: only light; --is-dark: 0; } }
+
+  /* ---------- Värit: vaalea arvo ensin, yön arvo toisena ---------- */
+  :root {
+    --ink:          light-dark(#0A0E27, #F0F7FF);
+    --ink-soft:     light-dark(#3d4668, #B7C7E6);
+    --paper:        light-dark(#ffffff, #0A0E27);
+    --mist:         light-dark(#F0F7FF, rgba(91,184,245,.05));
+    --card:         light-dark(#ffffff, #131C45);
+    --line:         light-dark(#d8e6f5, #26356E);
+    --primary-text: light-dark(#2772C0, #5BB8F5);   /* yöllä 7,5:1 kortin pohjalla */
+    --sun-text:     light-dark(#A6600A, #F4A340);   /* yöllä 7,9:1 */
+    --link:         light-dark(#1A4A8A, #A8DCF7);
+    --accent-line:  light-dark(#A8DCF7, rgba(168,220,247,.5));
+    --shadow:       0 10px 30px light-dark(rgba(10,14,39,.10), rgba(0,0,0,.5));
+    --star:         light-dark(transparent, rgba(240,247,255,.85));
+    --star-soft:    light-dark(transparent, rgba(168,220,247,.6));
+  }
+
+  /* Pinnat, jotka maalataan ylempänä --paper-värillä: yöllä ne nousevat taustasta. */
+  .card, .step, .compare-card, .faq details, .price-list, .journey-card, .case-facts { background: var(--card); }
+
+  /* Kohdat, joissa ylempänä käytetään vaalean pohjan värejä suoraan. */
+  a { color: var(--link); }
+  .btn-primary { background: #2772C0; }            /* valkoinen teksti 4,9:1 molemmissa tiloissa */
+  .btn-ghost-dark:hover { color: light-dark(#2D7FD4, #5BB8F5); }
+  .card .tags span, .price-table .eur { color: light-dark(#1A4A8A, #A8DCF7); }
+  .faq summary::after { color: light-dark(#2D7FD4, #5BB8F5); }
+  .card:hover, .faq details[open] { border-color: var(--accent-line); }
+  .compare-table tbody th { background: light-dark(#F0F7FF, #182354); }
+  .compare-card .pkg-btn.btn-ghost-dark:hover { background: light-dark(#F0F7FF, rgba(91,184,245,.12)); }
+  .journey::before { background: linear-gradient(to bottom, light-dark(#0A0E27, #5BB8F5), var(--primary), var(--sun)); }   /* aikajanan alku erottuu yön pohjasta */
+
+  /* ---------- Yhtenäinen yötaivas ----------
+     Yöllä body on läpinäkyvä: html:n Yötaivas näkyy läpi ja sen päällä paikallaan
+     pysyvä tähtikerros. Kortit ovat umpinaisia; muualla harvat tähdet jäävät tekstin taakse. */
+  body { background: light-dark(#ffffff, transparent); }
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    opacity: var(--stars-page);
+    background-image:
+      radial-gradient(1.4px 1.4px at 9% 14%, var(--star), transparent),
+      radial-gradient(1px 1px at 31% 71%, var(--star-soft), transparent),
+      radial-gradient(1.6px 1.6px at 52% 23%, var(--star), transparent),
+      radial-gradient(1px 1px at 73% 58%, var(--star-soft), transparent),
+      radial-gradient(1.2px 1.2px at 88% 9%, var(--star), transparent),
+      radial-gradient(1px 1px at 17% 46%, var(--star-soft), transparent),
+      radial-gradient(1.3px 1.3px at 64% 88%, var(--star), transparent),
+      radial-gradient(1px 1px at 41% 39%, var(--star-soft), transparent),
+      radial-gradient(1.5px 1.5px at 23% 82%, var(--star), transparent),
+      radial-gradient(1px 1px at 79% 31%, var(--star-soft), transparent),
+      radial-gradient(1.2px 1.2px at 94% 67%, var(--star), transparent),
+      radial-gradient(1px 1px at 57% 6%, var(--star-soft), transparent);
+    background-size:
+      610px 610px, 610px 610px, 610px 610px, 610px 610px, 610px 610px, 610px 610px,
+      890px 890px, 890px 890px, 890px 890px, 890px 890px, 890px 890px, 890px 890px;
+  }
+  /* Tummat osiot sulavat alareunastaan yöhön eivätkä katkea viivaan. Videosivulla
+     häivytys on varjostuskerroksessa, koska video peittää heron oman taustan. */
+  .hero, .showcase, .hero-shade { box-shadow: inset 0 -170px 100px -90px light-dark(transparent, #0A0E27); }
+  .hero + section.alt, .showcase + section.alt { background-image: linear-gradient(light-dark(transparent, #0A0E27), transparent 110px); }
+  .hs-sky .f { background: linear-gradient(180deg, transparent calc(100% - 110px), light-dark(transparent, #0A0E27) 100%); }   /* häivytys myös taivaskerrosten päälle */
+
+  /* ---------- Kuvien valo ----------
+     Yöllä kortin kuva valaisee korttia: kuvan alareunan värit valuvat kortin
+     sisään ja kortin alle. Värit (--g1…--g3) laskee yotila.js kuvasta. */
+  .card-img {
+    box-shadow:
+      -44px 30px 64px -30px light-dark(transparent, color-mix(in srgb, var(--g1, transparent) var(--glow-in), transparent)),
+       44px 30px 64px -30px light-dark(transparent, color-mix(in srgb, var(--g3, transparent) var(--glow-in), transparent));
+  }
+  .card { box-shadow: 0 26px 46px -32px light-dark(transparent, color-mix(in srgb, var(--g2, transparent) var(--glow-out), transparent)); }
+  .card:hover {
+    box-shadow: var(--shadow), 0 30px 60px -26px light-dark(transparent, color-mix(in srgb, var(--g2, transparent) var(--glow-hover), transparent));
+  }
+}
+
+/* ---------- Hero seuraa Helsingin taivasta ----------
+   yotila.js laskee auringon korkeuden ja asettaa vaiheen (data-sky: day, golden,
+   blue, night) sekä kerrosten painot (--sky-*). Ilman skriptiä hero on kuten ennen.
+   --hero-text-end on heron tekstipalstan oikea reuna: containerin sisäreuna + 770 px
+   (pisin otsikko ulottuu 754 px:n päähän). */
+:root {
+  --grad-sky: var(--grad); --stars: 1; --sky-day: 0; --sky-golden: 0; --sky-blue: 0; --sky-night: 0;
+  --hero-text-end: calc(max(0px, (100vw - var(--maxw)) / 2) + 794px);
+}
+:root[data-sky="golden"] { --grad-sky: linear-gradient(100deg, #FFD98A 0%, #F4A340 52%, #F28B82 100%); }
+:root[data-sky="blue"]   { --grad-sky: linear-gradient(100deg, #8FB8FF 0%, #A8DCF7 50%, #C8B6FF 100%); }
+:root[data-sky="night"]  { --grad-sky: linear-gradient(100deg, #5BB8F5 0%, #A8DCF7 55%, #F0F7FF 100%); }
+.hero { --grad: var(--grad-sky); }
+.hero::before, .hero::after { filter: opacity(var(--stars)); }
+.hs-sky, .hs-sky i { position: absolute; inset: 0; pointer-events: none; }
+
+/* Sävykerrokset (kultainen ja sininen hetki). color-sekoitus vaihtaa sävyn mutta
+   säilyttää taustan valoisuuden, joten heron tekstien kontrasti ei heikkene. */
+.hs-sky .gt, .hs-sky .bt { mix-blend-mode: color; }
+.hs-sky .gt { opacity: var(--sky-golden); background: linear-gradient(100deg, rgba(214,146,84,.14) 0%, rgba(222,140,72,.50) 100%); }
+.hs-sky .bt { opacity: var(--sky-blue);   background: linear-gradient(100deg, rgba(112,112,204,.16) 0%, rgba(122,108,214,.50) 100%); }
+
+/* Hehkukerrokset (päivä, kultainen, sininen) lisäävät valoa. Siksi maski rajaa ne
+   tekstipalstan oikealle puolelle, eikä niitä näytetä kapealla näytöllä, jossa
+   teksti täyttää heron koko leveyden. */
+.hs-sky .d, .hs-sky .gg, .hs-sky .bg {
+  mix-blend-mode: screen;
+  -webkit-mask-image: linear-gradient(90deg, transparent var(--hero-text-end), #000 calc(var(--hero-text-end) + 14vw));
+          mask-image: linear-gradient(90deg, transparent var(--hero-text-end), #000 calc(var(--hero-text-end) + 14vw));
+}
+.hs-sky .d { opacity: var(--sky-day);
+  background:
+    radial-gradient(980px 480px at 90% -12%, rgba(91,184,245,.42), transparent 62%),
+    linear-gradient(100deg, transparent 38%, rgba(168,220,247,.14) 100%); }
+.hs-sky .gg { opacity: var(--sky-golden);
+  background:
+    radial-gradient(1040px 540px at 86% 110%, rgba(244,163,64,.62), transparent 62%),
+    radial-gradient(780px 400px at 52% 122%, rgba(242,113,130,.40), transparent 66%); }
+.hs-sky .bg { opacity: var(--sky-blue);
+  background:
+    radial-gradient(1040px 540px at 84% 110%, rgba(124,104,238,.55), transparent 62%),
+    radial-gradient(820px 400px at 24% -14%, rgba(45,127,212,.32), transparent 62%); }
+@media (max-width: 820px) {
+  .hs-sky .d, .hs-sky .gg, .hs-sky .bg { display: none; }
+  .hs-sky .gt { background: linear-gradient(172deg, rgba(214,146,84,.16) 0%, rgba(222,140,72,.55) 100%); }
+  .hs-sky .bt { background: linear-gradient(172deg, rgba(112,112,204,.18) 0%, rgba(122,108,214,.55) 100%); }
+}
+/* Yö tummentaa heroa hieman (tekstin kontrasti kasvaa). */
+.hs-sky .n { opacity: var(--sky-night); background: linear-gradient(180deg, rgba(10,14,39,.30), rgba(10,14,39,.12)); }
+
+/* Taivasrivi alatunnisteessa (yotila.js lisää sen). */
+.sky-line {
+  flex-basis: 100%; display: flex; align-items: center; gap: 9px;
+  font-size: 13px; color: rgba(168,220,247,.9);
+}
+.sky-line::before {
+  content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%;
+  background: var(--grad-sky); box-shadow: 0 0 10px rgba(168,220,247,.45);
+}
+.sky-line b { color: #fff; font-weight: 600; }
+
+/* ---------- Päivä/yö-nappi ---------- */
+.theme-toggle {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; padding: 0; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(91,184,245,.4); background: rgba(240,247,255,.06); color: var(--cloud);
+  font: 600 15px/1 "Inter", system-ui, sans-serif; overflow: hidden;
+  transition: border-color .15s ease, background .15s ease, color .15s ease;
+}
+.theme-toggle:hover { border-color: var(--sky); background: rgba(91,184,245,.14); color: #fff; }
+.theme-toggle[hidden] { visibility: hidden; }   /* paikka varattu, jotta valikko ei hypähdä skriptin käynnistyessä */
+.theme-toggle[aria-pressed="true"] { border-color: rgba(168,220,247,.7); }
+.theme-toggle:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; }
+.theme-toggle .ico { display: grid; width: 20px; height: 20px; }
+.theme-toggle svg {
+  grid-area: 1 / 1; width: 20px; height: 20px; fill: none; stroke: currentColor;
+  stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+  transition: transform .6s cubic-bezier(.5, 0, .2, 1), opacity .35s ease;
+}
+.theme-toggle .sun  { color: var(--sun); transform: translateY(calc(var(--is-dark) * 28px)); opacity: calc(1 - var(--is-dark)); }
+.theme-toggle .moon { transform: translateY(calc((1 - var(--is-dark)) * -28px)); opacity: var(--is-dark); }
+.theme-toggle .theme-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Nappi näkyy vain selaimissa, joissa yötila toimii. */
+@supports not (color: light-dark(#000, #fff)) { .theme-toggle { display: none; } }
+@media (max-width: 820px) {
+  .theme-toggle { width: auto; height: 44px; gap: 10px; padding: 0 18px 0 14px; margin-top: 8px; }
+  .theme-toggle .theme-label { position: static; width: auto; height: auto; clip-path: none; }
+  /* 404-sivun valikossa on vain kielivalinta ja yhteydenottonappi, ja se on kapealla
+     näytöllä aina auki heron yläosan päällä. Siellä nappi on valikon ensimmäinen ja
+     asettuu kielivalinnan riville oikeaan reunaan, jotta valikko ei kasva otsikon päälle. */
+  .main-nav > .theme-toggle:first-child { position: absolute; top: 14px; right: 24px; margin-top: 0; }
+}
+
+/* ---------- Hämärä laskeutuu ----------
+   Tilan vaihto ei välähdä, vaan uusi tila pyyhkäisee sivun yli ja reunassa
+   kulkee auringonlaskun värinen kaista. data-vt="dark": yö laskeutuu ylhäältä.
+   data-vt="light": aamu nousee alhaalta. Selain ilman View Transitions -tukea
+   tai kävijä, joka on pyytänyt vähemmän liikettä, saa vaihdon ilman animaatiota. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+:root[data-vt]::view-transition-image-pair(root) {
+  background: linear-gradient(180deg, #0D1F5C 0%, #6A4BB3 26%, #F2718C 50%, #F4A340 70%, #FFE2A8 100%) 0 0 / 100% 60vh no-repeat;
+  animation: 1.4s cubic-bezier(.5, .1, .3, 1) both;
+}
+:root[data-vt]::view-transition-old(root), :root[data-vt]::view-transition-new(root) {
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  animation: 1.4s cubic-bezier(.5, .1, .3, 1) both;
+}
+/* Yläpuolinen kerros: umpinainen, alareuna häipyy. Alapuolinen: yläreuna häipyy. */
+:root[data-vt="dark"]::view-transition-new(root), :root[data-vt="light"]::view-transition-old(root) {
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 30vh), transparent 100%);
+          mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 30vh), transparent 100%);
+  -webkit-mask-size: 100% 200vh; mask-size: 100% 200vh;
+}
+:root[data-vt="dark"]::view-transition-old(root), :root[data-vt="light"]::view-transition-new(root) {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 30vh, #000 100%);
+          mask-image: linear-gradient(180deg, transparent 0, #000 30vh, #000 100%);
+  -webkit-mask-size: 100% 240vh; mask-size: 100% 240vh;
+}
+:root[data-vt="dark"]::view-transition-new(root)        { animation-name: hs-upper-down; }
+:root[data-vt="dark"]::view-transition-old(root)        { animation-name: hs-lower-down; }
+:root[data-vt="dark"]::view-transition-image-pair(root) { animation-name: hs-band-down; }
+:root[data-vt="light"]::view-transition-old(root)        { animation-name: hs-upper-up; }
+:root[data-vt="light"]::view-transition-new(root)        { animation-name: hs-lower-up; }
+:root[data-vt="light"]::view-transition-image-pair(root) { animation-name: hs-band-up; }
+@keyframes hs-upper-down { from { -webkit-mask-position: 0 -230vh; mask-position: 0 -230vh; } to { -webkit-mask-position: 0 -60vh; mask-position: 0 -60vh; } }
+@keyframes hs-lower-down { from { -webkit-mask-position: 0 -40vh; mask-position: 0 -40vh; filter: none; } 55% { filter: sepia(.35) saturate(1.3) brightness(.92); } to { -webkit-mask-position: 0 130vh; mask-position: 0 130vh; filter: sepia(.35) saturate(1.3) brightness(.92); } }
+@keyframes hs-band-down  { from { background-position: 0 -65vh; } to { background-position: 0 105vh; } }
+@keyframes hs-upper-up   { from { -webkit-mask-position: 0 -60vh; mask-position: 0 -60vh; } to { -webkit-mask-position: 0 -230vh; mask-position: 0 -230vh; } }
+@keyframes hs-lower-up   { from { -webkit-mask-position: 0 130vh; mask-position: 0 130vh; filter: sepia(.3) saturate(1.25); } 60% { filter: sepia(.3) saturate(1.25); } to { -webkit-mask-position: 0 -40vh; mask-position: 0 -40vh; filter: none; } }
+@keyframes hs-band-up    { from { background-position: 0 105vh; } to { background-position: 0 -65vh; } }
