@@ -9,6 +9,7 @@ Staattinen sivusto: HTML + CSS, ei build-vaihetta, ei riippuvuuksia.
 - `tietoa/index.html` – Tietoa-sivu (FI): tekijä, tausta vuosineen ja kalusto; englanniksi `en/about/index.html`
 - `en/` – englanninkieliset sivut samalla rakenteella
 - `css/style.css` – kaikki tyylit yhdessä tiedostossa
+- `js/yotila.js` – yötila: päivä/yö-nappi, Helsingin taivas ja korttien hehku (ks. Yötila alla)
 - `sitemap.xml`, `robots.txt`, `netlify.toml`
 
 ## Julkaisu
@@ -94,3 +95,45 @@ Etusivun `#tietoa` / `#about` on lyhyt nosto, jossa on linkki koko tarinaan.
 - Aikajanan vuodet ovat kortin `when`-rivillä (1998–2008 Satama Interactive, 2008–2023 Trainers' House, 2016–2017 Zeeland, 2025– HueSky).
 - Korostukset (`.highlight`) käyttävät väriä `--sun-text`, koska `--sun` ei täytä kontrastivaatimusta valkoisella pohjalla.
 - Sivulla on rakenteinen data `ProfilePage` + `Person`; etusivun `founder` viittaa Tietoa-sivuun.
+
+## Yötila (lisätty 23.12.2026)
+
+Sivustolla on oma tumma ilme, joka on tehty samasta Taivaan sävyt -paletista kuin vaalea.
+Laitteen asetus ratkaisee, kumpi näkyy. Ylävalikon aurinko/kuu-napilla kävijä voi valita toisin,
+ja valinta säilyy selaimessa (`localStorage`, avain `hs-theme`). Jos valinta on sama kuin
+laitteen asetus, se poistetaan ja sivu seuraa taas laitetta.
+
+Sivu kertoo selaimelle tukevansa molempia tiloja (`color-scheme: light dark`). Siksi selainten
+oma automaattinen tummennus (Safarin Adaptive Dark Mode, Chromen Auto Dark Theme) jättää sivun rauhaan.
+
+- Tyylit: `css/style.css`, tiedoston lopussa osio Yötila. Värit on määritelty kerran
+  `light-dark()`-funktiolla (vaalea arvo ensin, yön arvo toisena), joten erillistä tummaa tyylitiedostoa ei ole.
+- Toiminta: `js/yotila.js`. Ei riippuvuuksia eikä verkkokutsuja.
+- Hämärä laskeutuu: tilan vaihto on View Transition -siirtymä. Yö laskeutuu ylhäältä ja aamu nousee alhaalta.
+- Tähtitaivas ja kuvien valo: yöllä sivun taustalla on paikallaan pysyvä tähtikerros, ja etusivun
+  korttien kuvat hehkuvat omia värejään kortin alle. Värit lasketaan kuvasta selaimessa.
+- Hero seuraa Helsingin taivasta: skripti laskee auringon korkeuden ja sävyttää heron vaiheen mukaan
+  (päivä, kultainen hetki, sininen hetki, yö). Tämä toimii myös vaaleassa tilassa. Alatunnisteen rivi
+  kertoo vaiheen ja auringon nousu- tai laskuajan.
+
+Varajärjestelyt: ilman JavaScriptiä sivu seuraa laitteen asetusta, mutta nappia, taivaan vaiheita ja
+hehkua ei ole. Selain, joka ei tunne `light-dark()`-funktiota (esim. Safari ennen versiota 17.5), näyttää
+sivun vaaleana ilman nappia. Tuloste on aina vaalea.
+
+Uuteen sivuun tarvitaan kolme kohtaa. Helpointa on kopioida ne olemassa olevalta sivulta:
+
+1. `<head>`: viewport-rivin jälkeen rivit `color-scheme`, `theme-color` ja lyhyt skripti, joka lukee
+   tallennetun valinnan ennen kuin sivu piirtyy (muuten sivu välähtää väärässä tilassa).
+2. `<head>`: tyylitiedoston jälkeen `<script src="/js/yotila.js" defer></script>`.
+3. Valikko: `<button class="theme-toggle" …>` ennen kielivalintaa. Napin teksti on FI-sivuilla
+   Yötila ja EN-sivuilla Night mode.
+
+Kun lisäät tyylejä:
+
+- Käytä värimuuttujia (`--ink`, `--ink-soft`, `--paper`, `--mist`, `--card`, `--line`, `--primary-text`,
+  `--sun-text`, `--link`). Ne vaihtuvat tilan mukana. Suoraan kirjoitettu vaalea väri ei vaihdu.
+- Vaalea laatikko, joka on maalattu `--paper`-värillä, kuuluu Yötila-osion alun listaan
+  (`.card, .step, …`), jotta se erottuu yön taustasta.
+- Heron hehku on rajattu tekstipalstan oikealle puolelle, jotta tekstin kontrasti ei heikkene
+  (`--hero-text-end`: containerin sisäreuna + 770 px). Jos heron tekstipalstaa levennetään, päivitä arvo.
+- Tarkista muutos aina molemmissa tiloissa ja kapealla näytöllä.
